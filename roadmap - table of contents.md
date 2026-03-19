@@ -1,0 +1,399 @@
+# AI Agents - Study Roadmap
+
+## 1. LLM Fundamentals (Agent Perspective)
+> *Core LLM concepts (tokenization, embeddings, transformer architecture, training pipeline) are covered in the Prompt Engineering roadmap. This section focuses on aspects most relevant to building agents.*
+
+- LLMs as Reasoning Engines
+  - How LLMs generate text (autoregressive decoding)
+  - Emergent capabilities at scale (reasoning, planning, tool use)
+  - Limitations: hallucination, context boundaries, stale knowledge
+- Generation Controls for Agents
+  - Temperature (determinism vs creativity in agent actions)
+  - Top P / Top K
+  - Frequency Penalty / Presence Penalty
+  - Stopping Criteria and Stop Sequences
+  - Max Tokens and output budgeting
+  - Structured Output (JSON mode, schema enforcement)
+- Model Selection for Agents
+  - Model Families (OpenAI, Anthropic, Google, Meta, Mistral, etc.)
+  - Open Weight vs Closed Weight Models
+  - Reasoning Models vs Standard Models (o1/o3, Claude with extended thinking, Gemini Thinking)
+  - Model routing: choosing the right model per task (cost vs capability)
+  - Streaming vs Non-Streaming Responses
+  - Latency, throughput, and pricing considerations
+- Context Window Management
+  - Context window sizes across models
+  - Token-based pricing implications
+  - Context window strategies for agents (summarization, sliding window, RAG)
+
+## 2. What Are AI Agents?
+- Definition and Core Concepts
+  - What are AI Agents?
+  - What differentiates an AI Agent from a simple LLM call?
+  - Autonomy spectrum: from chatbots to fully autonomous agents
+- Agent Taxonomies
+  - Reactive agents (stimulus-response)
+  - Deliberative agents (goal-driven, planning)
+  - Hybrid agents (reactive + deliberative)
+  - Conversational agents vs task-execution agents
+- The Agent Loop
+  - What is the Agent Loop?
+  - Agent Loop Architecture
+  - Agent Loop Components
+    - Perception / User Input
+    - Reasoning and Planning
+    - Action / Tool Invocation
+    - Observation and Reflection
+  - Loop termination conditions (success, failure, timeout, max iterations)
+  - Error recovery within the loop
+- Human-in-the-Loop (HITL)
+  - When to involve humans (approval gates, escalation)
+  - Confirmation patterns for high-risk actions
+  - Feedback incorporation during execution
+- What Are Tools? (web search, APIs, calculators, databases, code execution, etc.)
+- Example Use Cases
+  - Personal Assistant
+  - Code Generation and Review
+  - Data Analysis and Reporting
+  - Web Scraping / Crawling
+  - Customer Support
+  - Research and Summarization
+  - Workflow Automation (email, calendar, CRM)
+  - NPC / Game AI
+
+## 3. Prompt Engineering for Agents
+> *General prompt engineering techniques are covered in the Prompt Engineering roadmap. This section focuses on prompting patterns specific to agent systems.*
+
+- System Prompts for Agents
+  - Defining agent identity, role, and boundaries
+  - Establishing behavioral rules and constraints
+  - Instruction hierarchy (system > user > tool results)
+- Tool-Use Prompting
+  - Describing tools clearly for the model
+  - Teaching the model when to use (and not use) tools
+  - Handling tool errors and retries in prompts
+- Structured Output for Agent Actions
+  - JSON action schemas
+  - Thought-action-observation format
+  - Parsing and validation of model outputs
+- Multi-Turn Conversation Design for Agents
+  - Maintaining context across turns
+  - Conversation state management
+  - Handling ambiguity and clarification requests
+- Prompt Templates and Composition
+  - Dynamic prompt assembly
+  - Variable injection and templating engines (Jinja2, Mustache)
+  - Prompt versioning for agents
+
+## 4. Tools / Actions
+- Tool Design Principles
+  - Tool Definition (name, description, input/output schema)
+  - Error Handling and graceful degradation
+  - Idempotency and side effects
+  - Usage Examples and documentation for the model
+- Tool Categories and Examples
+  - Information Retrieval: Web Search, Knowledge Base Query
+  - Code Execution: REPL, Sandboxed Interpreters
+  - Data Access: Database Query (SQL, NoSQL), File System Access
+  - Communication: Email, Slack, SMS, Webhooks
+  - API Integration: REST / GraphQL calls to external services
+  - Computation: Calculator, Data Processing, Image Generation
+- Tool Selection and Routing
+  - How agents choose which tool to use
+  - Dynamic tool discovery and registration
+  - Tool composition (chaining multiple tools)
+  - Constraining available tools per context
+- Model Context Protocol (MCP)
+  - What is the Model Context Protocol?
+  - How does it work?
+  - How does it fit into the Agent Loop?
+  - Core Components
+    - MCP Hosts
+    - MCP Clients
+    - MCP Servers
+    - Resources, Tools, and Prompts
+  - Transport Layer (stdio, HTTP/SSE, Streamable HTTP)
+  - MCP vs Native Function Calling (when to use which)
+- Creating MCP Servers
+  - Building custom MCP servers (Python, TypeScript)
+  - Deployment Modes
+    - Local Desktop
+    - Cloud / Remote
+    - Edge Computing
+  - Authentication and authorization in MCP
+
+## 5. Agent Memory
+- What is Agent Memory?
+- Why Memory Matters for Agents
+  - Stateless LLMs vs stateful agents
+  - The illusion of memory in chat interfaces
+- Memory Types
+  - Short-Term Memory / Working Memory (within prompt / context window)
+  - Long-Term Memory (persisted across sessions)
+  - Episodic Memory (specific past events and interactions)
+  - Semantic Memory (general knowledge and facts)
+  - Procedural Memory (learned skills and workflows)
+- Memory Storage Backends
+  - Vector Databases (Pinecone, Weaviate, ChromaDB, Qdrant, pgvector)
+  - Relational Databases (PostgreSQL, SQLite)
+  - Key-Value Stores (Redis)
+  - Graph Databases (Neo4j) for relationship-rich memory
+  - File-based memory (JSON, Markdown)
+- Memory Operations
+  - Encoding: how to store memories (embedding, summarization, structured extraction)
+  - Retrieval: how to recall relevant memories
+    - Recency-based retrieval
+    - Relevance-based retrieval (semantic similarity)
+    - Importance-based retrieval (scored significance)
+    - Hybrid retrieval (combining multiple signals)
+  - Consolidation: merging and updating memories
+  - Forgetting: aging, decay, and eviction strategies
+  - Compression and summarization of old context
+- RAG as Memory
+  - Using RAG pipelines as external long-term memory
+  - Chunking strategies for agent memory
+  - When to use RAG vs direct memory storage
+- Memory in Multi-Agent Systems
+  - Shared memory between agents
+  - Private vs shared memory spaces
+  - Memory synchronization
+
+## 6. Agent Planning and Reasoning
+- Why Planning Matters for Agents
+  - Simple tasks vs complex multi-step goals
+  - When planning is necessary vs when reactive behavior suffices
+- Planning Strategies
+  - Task Decomposition (breaking goals into sub-tasks)
+  - Hierarchical Planning (abstract plans refined into concrete steps)
+  - Iterative Planning (plan, execute, re-plan)
+  - Backtracking and plan revision
+- Reasoning Patterns in Agents
+  - Chain of Thought (CoT) for agent reasoning
+  - ReAct (Reasoning + Acting) in depth
+  - Plan-and-Execute (separate planner from executor)
+  - Reflexion and Self-Critique (learning from mistakes)
+  - Inner Monologue (thinking before acting)
+- Goal Management
+  - Goal representation and tracking
+  - Sub-goal creation and dependency management
+  - Success criteria and completion detection
+  - Handling conflicting or ambiguous goals
+- World Models and State Tracking
+  - How agents maintain an internal model of their environment
+  - State representation (structured vs unstructured)
+  - Belief updating based on observations
+
+## 7. Agent Architecture
+- What is an Agent Architecture?
+- Single-Agent Architectures
+  - Simple ReAct loop
+  - Plan-and-Execute
+  - Self-Critique / Self-Refine
+- Multi-Agent Architectures
+  - Why multi-agent? When a single agent isn't enough
+  - Communication patterns
+    - Direct messaging (agent-to-agent)
+    - Blackboard / shared state
+    - Publish-subscribe
+  - Coordination patterns
+    - Sequential (pipeline)
+    - Parallel (fan-out / fan-in)
+    - Hierarchical (manager-worker)
+    - Debate / adversarial (multiple agents argue toward consensus)
+  - Role specialization (researcher, coder, reviewer, etc.)
+- Common Architecture Patterns
+  - RAG Agent
+  - ReAct (Reasoning + Acting)
+  - Planner-Executor
+  - DAG-based Agents (directed acyclic graph workflows)
+  - Router Agent (classifies and delegates)
+  - Orchestrator-Worker
+  - Evaluator-Optimizer
+  - Supervisor / Manager pattern
+  - Mixture of Agents (MoA)
+- State Management
+  - Conversation state vs task state vs world state
+  - State persistence and checkpointing
+  - Recovering from failures (retry, resume, rollback)
+- Workflow Orchestration
+  - Agent workflows as state machines
+  - Event-driven architectures
+  - DAG execution engines
+  - Conditional branching and loops in workflows
+
+## 8. Building Agents
+- Building from Scratch
+  - Implementing the Agent Loop manually
+  - Parsing Model Output (JSON, XML, custom formats)
+  - Tool registration and dispatch
+  - Memory integration
+  - Error handling, retries, and rate limiting
+  - Logging and tracing
+- LLM Native Function Calling
+  - OpenAI Function Calling / Tools API
+  - OpenAI Assistants API
+  - Anthropic Tool Use
+  - Google Gemini Function Calling
+  - Comparing native approaches across providers
+- Agent Development Frameworks
+  - LangChain / LangGraph
+  - LlamaIndex
+  - CrewAI
+  - AutoGen / AG2
+  - Claude Agent SDK
+  - OpenAI Agents SDK
+  - Haystack
+  - Smolagents (HuggingFace)
+  - Agno
+  - Pydantic AI
+  - Mastra
+  - Semantic Kernel (Microsoft)
+  - Choosing the right framework (trade-offs, maturity, ecosystem)
+- Building with APIs and SDKs
+  - OpenAI API (Chat Completions, Assistants, Responses API)
+  - Anthropic API (Messages API, tool use, extended thinking)
+  - Google Generative AI API
+  - Authentication, rate limits, error handling
+  - Streaming responses and server-sent events
+  - Cost tracking and token usage optimization
+
+## 9. Agent Evaluation and Testing
+- Why Agent Evaluation is Different from LLM Evaluation
+  - Multi-step tasks, non-deterministic behavior
+  - Evaluating the process, not just the output
+- Metrics to Track
+  - Task completion rate
+  - Step efficiency (number of steps to complete)
+  - Tool selection accuracy
+  - Error recovery rate
+  - Cost per task
+  - Latency (end-to-end and per-step)
+  - User satisfaction (for interactive agents)
+- Testing Strategies
+  - Unit Testing for Individual Tools
+  - Integration Tests for Agent Flows
+  - End-to-End scenario testing
+  - Regression testing across model versions
+  - Adversarial testing (edge cases, unexpected inputs)
+  - Human-in-the-Loop Evaluation
+- Benchmarks for Agents
+  - SWE-bench (software engineering tasks)
+  - WebArena (web navigation)
+  - GAIA (general AI assistants)
+  - AgentBench
+  - ToolBench
+  - TAU-bench
+- Evaluation Frameworks and Observability
+  - LangSmith
+  - LangFuse
+  - Helicone
+  - DeepEval
+  - Ragas
+  - OpenLLMetry
+  - Weights & Biases
+  - Braintrust
+- Debugging Agents
+  - Trace visualization and step-by-step replay
+  - Identifying reasoning failures vs tool failures
+  - Common failure modes and how to fix them
+
+## 10. Security, Safety, and Ethics
+- Agent Security
+  - Authentication and Authorization
+  - Principle of least privilege for tool access
+  - Sandboxing tool execution
+  - Input validation and sanitization
+  - Encryption (data in transit and at rest)
+  - Audit logging
+- Prompt Injection in Agent Context
+  - Direct prompt injection
+  - Indirect prompt injection (via tool results, retrieved documents)
+  - Data exfiltration attacks through agents
+  - Confused deputy attacks
+  - Defense strategies: input filtering, output validation, instruction hierarchy
+- Tool Safety
+  - Tool Sandboxing and Permissioning
+  - Confirmation gates for destructive actions
+  - Rate limiting and budget controls
+  - Preventing unintended side effects
+- Data Privacy
+  - PII detection and redaction
+  - Data retention policies
+  - Compliance considerations (GDPR, HIPAA, SOC 2)
+- Responsible AI for Agents
+  - Bias detection and mitigation
+  - Toxicity guardrails
+  - Transparency and explainability of agent decisions
+  - Red-teaming and adversarial testing
+  - Agent containment and kill switches
+  - Ethical boundaries: what agents should NOT do
+
+## 11. Agent Deployment and Production
+- Deployment Architectures
+  - Monolithic vs microservices for agents
+  - Serverless agent execution (AWS Lambda, Cloud Functions)
+  - Containerized deployment (Docker, Kubernetes)
+  - Edge deployment for latency-sensitive agents
+- Scalability
+  - Horizontal scaling of agent workloads
+  - Queue-based task distribution (Celery, Bull, SQS)
+  - Concurrency and parallelism in agent execution
+- Reliability and Fault Tolerance
+  - Retry strategies and circuit breakers
+  - Graceful degradation (fallback models, cached responses)
+  - Checkpointing and resumability for long-running agents
+  - Timeout management
+- Cost Management
+  - Token usage tracking and budgeting
+  - Model routing for cost optimization (cheap model for easy tasks, expensive for hard)
+  - Caching strategies (semantic caching, result caching)
+  - Cost alerts and guardrails
+- Monitoring and Observability in Production
+  - Logging best practices for agents
+  - Distributed tracing across agent steps
+  - Alerting on failure rates, latency, cost spikes
+  - Dashboards and reporting
+
+## 12. Advanced Topics
+- Agentic RAG
+  - Agents that decide when and how to retrieve information
+  - Multi-hop retrieval orchestrated by agents
+  - Self-RAG: agents that judge retrieval quality
+- Code Generation Agents
+  - Agents that write, test, and debug code
+  - Sandboxed code execution environments
+  - CI/CD integration for agent-generated code
+  - SWE-bench and real-world coding agent performance
+- Knowledge Graphs for Agents
+  - Structured knowledge representation
+  - Graph-based reasoning
+  - Combining knowledge graphs with vector search
+- Agent-to-Agent Communication Protocols
+  - Standardized protocols (MCP, A2A - Agent2Agent by Google)
+  - Agent discovery and capability negotiation
+  - Trust and verification between agents
+- Autonomous Agents and Self-Improvement
+  - Long-running autonomous agents
+  - Agents that learn from experience
+  - Self-improving prompt strategies
+  - Risks and safeguards for autonomous operation
+- Browser and Computer Use Agents
+  - Web navigation agents (Playwright, Puppeteer)
+  - Computer use / desktop automation (Anthropic Computer Use, screen-based agents)
+  - GUI interaction and visual grounding
+- Voice and Multimodal Agents
+  - Speech-to-speech agent pipelines
+  - Vision-enabled agents (image/video understanding)
+  - Agents that operate across modalities
+
+## 13. Real-World Projects
+- Build a conversational assistant with long-term memory
+- Build a RAG-powered Q&A agent over private documents
+- Build a multi-tool research agent (web search + summarization + citation)
+- Build a code review agent that integrates with GitHub
+- Build a data analysis agent (SQL queries + visualization + insights)
+- Build a multi-agent system (e.g., researcher + writer + editor pipeline)
+- Build an MCP server and connect it to an agent
+- Build an autonomous web scraping and data extraction agent
+- Build a customer support agent with escalation to humans
+- Build a workflow automation agent (email triage, calendar management)
